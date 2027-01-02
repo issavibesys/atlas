@@ -76,6 +76,7 @@ export const DESTINATIONS: Destination[] = [
       { id: "config", label: "Proxy settings", icon: Settings },
       { id: "appearance", label: "Appearance", icon: Palette },
       { id: "system", label: "Services", icon: Server },
+      { id: "version", label: "Version progress", icon: GitBranch },
     ],
   },
   {
