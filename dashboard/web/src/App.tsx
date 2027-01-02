@@ -19,6 +19,7 @@ const loadAnalytics = () => import("./pages/Analytics");
 const loadConfig = () => import("./pages/Config");
 const loadAppearance = () => import("./pages/Appearance");
 const loadSystem = () => import("./pages/System");
+const loadVersionProgress = () => import("./pages/VersionProgress");
 const loadLogs = () => import("./pages/Logs");
 const loadSecurity = () => import("./pages/Security");
 const loadSetup = () => import("./pages/Setup");
@@ -37,6 +38,7 @@ const Analytics = safeLazy(loadAnalytics);
 const Config = safeLazy(loadConfig);
 const Appearance = safeLazy(loadAppearance);
 const System = safeLazy(loadSystem);
+const VersionProgress = safeLazy(loadVersionProgress);
 const Logs = safeLazy(loadLogs);
 const Security = safeLazy(loadSecurity);
 const Setup = safeLazy(loadSetup);
@@ -51,6 +53,7 @@ const ROUTE_LOADERS: Record<string, () => Promise<unknown>> = {
   keypool: loadKeypool, models: loadModels, live: loadLive,
   analytics: loadAnalytics, config: loadConfig,
   appearance: loadAppearance, system: loadSystem, logs: loadLogs,
+  version: loadVersionProgress,
   security: loadSecurity, harnesses: loadHarnesses, git: loadGit,
   chat: loadChat, docs: loadDocs,
 };
@@ -61,6 +64,7 @@ const ROUTE_LOADERS: Record<string, () => Promise<unknown>> = {
 const ROUTE_DATA: Record<string, () => Promise<unknown>> = {
   overview: () => api.overview(),
   models: () => api.modelProviders(),
+  version: () => Promise.all([api.systemStatus(), api.updateInfo()]),
   logs: () => api.logs("", "", 250),
   live: () => api.live(),
   /* Chat is the primary destination: warm chunk + agents + the
@@ -145,6 +149,8 @@ function Page({ page, go, user }: { page: string; go: (p: string) => void; user:
       return <Lazy><Appearance /></Lazy>;
     case "system":
       return <Lazy><System /></Lazy>;
+    case "version":
+      return <Lazy><VersionProgress /></Lazy>;
     case "logs":
       return <Lazy><Logs go={go} /></Lazy>;
     case "security":

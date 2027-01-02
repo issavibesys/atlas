@@ -1042,7 +1042,7 @@ export const api = {
     req<UpdateResult>("/system/update", {
       method: "POST",
       body: JSON.stringify({ password }),
-    }),
+    }, 960_000),
   changePort: (port: number, password: string) =>
     req<PortChangeResult>("/system/port", {
       method: "POST",
